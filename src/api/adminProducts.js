@@ -6,7 +6,14 @@ const ADMIN_PRODUCTS_URL = 'https://back-ecommerce-wl58.onrender.com/api/admin/p
 function getHeaders() {
   const token = getUserAuth()?.token;
 
-  return token ? { Authorization: `Bearer ${token}` } : {};
+  if (!token) {
+    throw new Error('Sessão expirada. Faça login novamente.');
+  }
+
+  return {
+    Authorization: `Bearer ${token}`,
+    'Content-Type': 'application/json',
+  };
 }
 
 function getErrorMessage(error) {
@@ -24,7 +31,8 @@ export async function fetchAdminProducts() {
 
 export async function addAdminProduct(product) {
   try {
-    const response = await axios.post(ADMIN_PRODUCTS_URL, product, { headers: getHeaders() });
+    const headers = getHeaders();
+    const response = await axios.post(ADMIN_PRODUCTS_URL, product, { headers });
     return response.data;
   } catch (error) {
     throw new Error(getErrorMessage(error));
