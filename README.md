@@ -38,8 +38,6 @@ Produtos sem tipo de venda válido ou sem link de afiliado ficam na seção de p
 
 As rotas e telas de login/cadastro continuam no projeto, mas os controles de acesso e o carrinho estão ocultos no cabeçalho.
 
-## Painel administrativo demonstrativo
+## Painel administrativo
 
-Acesse `/admin` para visualizar e testar a interface de gerenciamento do catálogo. O protótipo permite cadastrar, editar, pesquisar, filtrar, arquivar e restaurar produtos.
-
-Neste momento, as alterações são salvas somente no `localStorage` do navegador atual. O painel ainda não chama a API, não autentica administradores e não sincroniza dados com outros dispositivos. A integração será feita depois que as rotas reais estiverem disponíveis.
+Acesse `/admin` para gerenciar o catálogo. O painel lista produtos ativos e desativados e permite adicionar, editar, desativar e reativar produtos por meio das rotas administrativas da API.
