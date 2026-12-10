@@ -48,7 +48,7 @@ const emptyProduct = {
   category: '',
   price: '',
   saleType: 'affiliate',
-  affiliateUrl: '',
+  affiliateLink: '',
   imageUrl: '',
   description: '',
   isActive: true,
@@ -147,8 +147,8 @@ export default function Admin() {
 
     if (draft.saleType === 'affiliate') {
       try {
-        const affiliateUrl = new URL(draft.affiliateUrl);
-        if (!['http:', 'https:'].includes(affiliateUrl.protocol)) {
+        const affiliateLink = new URL(draft.affiliateLink);
+        if (!['http:', 'https:'].includes(affiliateLink.protocol)) {
           throw new Error('URL inválida');
         }
       } catch {
@@ -158,12 +158,14 @@ export default function Admin() {
     }
 
     const product = {
-      ...draft,
       name: draft.name.trim(),
+      category: draft.category,
       price,
-      affiliateUrl: draft.saleType === 'affiliate' ? draft.affiliateUrl.trim() : '',
+      saleType: draft.saleType,
+      affiliateLink: draft.saleType === 'affiliate' ? draft.affiliateLink.trim() : '',
       imageUrl: draft.imageUrl.trim(),
       description: draft.description.trim(),
+      isActive: Boolean(draft.isActive),
     };
 
     try {
@@ -444,8 +446,8 @@ export default function Admin() {
                 fullWidth
                 label="Link de afiliado"
                 placeholder="https://..."
-                value={draft.affiliateUrl}
-                onChange={(event) => updateDraft('affiliateUrl', event.target.value)}
+                value={draft.affiliateLink}
+                onChange={(event) => updateDraft('affiliateLink', event.target.value)}
                 required
               />
             )}

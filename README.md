@@ -8,7 +8,7 @@ Loja: https://lar-doce-ar.netlify.app
 
 Os produtos são carregados pela API. Cada item precisa informar `saleType`:
 
-- `affiliate`: exige também `affiliateUrl` com uma URL `http` ou `https`; o botão abre a oferta da loja parceira.
+- `affiliate`: exige também `affiliateLink` com uma URL `http` ou `https`; o botão abre a oferta da loja parceira.
 - `dropshipping`: o botão abre uma conversa no WhatsApp com o nome do produto preenchido.
 
 Exemplos:
@@ -20,7 +20,7 @@ Exemplos:
   "price": 89.9,
   "description": "Organizador para uso doméstico",
   "saleType": "affiliate",
-  "affiliateUrl": "https://loja-parceira.com/produto"
+  "affiliateLink": "https://loja-parceira.com/produto"
 }
 ```
 

@@ -38,7 +38,7 @@ function ProductCollection({ products }) {
               price: product.price,
               description: product.description,
               saleType: product.saleType,
-              affiliateUrl: product.affiliateUrl,
+              affiliateLink: product.affiliateLink,
               linkTo: `/products/${product.id}`,
             }}
           />

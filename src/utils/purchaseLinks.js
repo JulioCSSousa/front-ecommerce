@@ -6,17 +6,17 @@ export function getProductPurchaseLink(product) {
     return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
   }
 
-  if (product.saleType !== 'affiliate' || !product.affiliateUrl) {
+  if (product.saleType !== 'affiliate' || !product.affiliateLink) {
     return null;
   }
 
   try {
-    const affiliateUrl = new URL(product.affiliateUrl);
-    if (affiliateUrl.protocol !== 'https:' && affiliateUrl.protocol !== 'http:') {
+    const affiliateLink = new URL(product.affiliateLink);
+    if (affiliateLink.protocol !== 'https:' && affiliateLink.protocol !== 'http:') {
       return null;
     }
 
-    return affiliateUrl.toString();
+    return affiliateLink.toString();
   } catch {
     return null;
   }
