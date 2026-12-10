@@ -15,16 +15,15 @@ export default function SearchBar() {
   return (
     <Box
       component="form"
+      className="home-search-form"
       onSubmit={handleSearch}
       sx={{
         display: 'flex',
         justifyContent: 'center',
-        mt: 3,
-        px: 2,
       }}
     >
       <Paper
-        component="form"
+        component="div"
         sx={{
           p: '2px 8px',
           display: 'flex',

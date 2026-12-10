@@ -2,13 +2,12 @@ import { useEffect, useState } from "react";
 import Header from "../Home/Header";
 import { useParams } from "react-router-dom";
 import fetchProductById from "../../api/fetchProductById";
-import CepInput from "../utils/CepInput";
+import { getProductPurchaseLabel, getProductPurchaseLink } from "../../utils/purchaseLinks";
 import {
   Box,
   Grid,
   Typography,
   Button,
-  TextField,
   CircularProgress,
   Paper,
 } from "@mui/material";
@@ -33,31 +32,31 @@ export default function ProductDetail() {
     );
   }
 
+  const purchaseLink = getProductPurchaseLink(product);
+
   return (
     <>
       <Header />
 
       <Box sx={{ px: { xs: 2, md: 8 }, py: 4 }}>
         <Grid container spacing={4}>
-          {/* Imagem */}
-          <Grid item xs={12} md={6}>
-            <Paper elevation={3} sx={{ p: 2 }}>
+          <Grid size={{ xs: 12, md: 6 }}>
+            <Paper elevation={1} sx={{ p: 2, borderRadius: 3 }}>
               <Box
                 component="img"
-                src={product.imageUrl || product.img}
+                src={product.imageUrl || product.image || product.img}
                 alt={product.name}
                 sx={{
                   width: "100%",
                   maxHeight: 500,
-                  objectFit: "cover",
+                  objectFit: "contain",
                   borderRadius: 2,
                 }}
               />
             </Paper>
           </Grid>
 
-          {/* Detalhes */}
-          <Grid item xs={12} md={6}>
+          <Grid size={{ xs: 12, md: 6 }}>
             <Typography variant="h4" gutterBottom>
               {product.name}
             </Typography>
@@ -73,36 +72,23 @@ export default function ProductDetail() {
               {product.description}
             </Typography>
 
-            <Box sx={{ mb: 3 }}>
-              <Typography>Quantidade:</Typography>
-              <TextField
-                type="number"
-                defaultValue={1}
-                inputProps={{ min: 1 }}
-                sx={{ width: 100, mt: 1 }}
-              />
-            </Box>
-
             <Button
               variant="contained"
               size="large"
-              sx={{ mb: 4 }}
-              id="buy-btn"
+              component="a"
+              href={purchaseLink ?? undefined}
+              target={purchaseLink ? "_blank" : undefined}
+              rel={purchaseLink && product.saleType === "affiliate" ? "sponsored noopener noreferrer" : "noopener noreferrer"}
+              disabled={!purchaseLink}
             >
-              Comprar
+              {getProductPurchaseLabel(product)}
             </Button>
 
-            <Box sx={{ mt: 4 }}>
-              <Typography variant="subtitle1" gutterBottom>
-                Simulador de frete:
+            {product.saleType === "affiliate" && purchaseLink && (
+              <Typography variant="body2" color="text.secondary" sx={{ mt: 2 }}>
+                Você será direcionado para a loja parceira para concluir a compra.
               </Typography>
-
-              <CepInput type="text" placeholder="CEP" />
-
-              <Button variant="outlined" sx={{ mt: 2 }}>
-                Calcular
-              </Button>
-            </Box>
+            )}
           </Grid>
         </Grid>
       </Box>

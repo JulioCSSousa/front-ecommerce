@@ -33,7 +33,7 @@ export default function Login() {
 
       const res = await login({ email, password })
       setUserAuth(res)
-      navigate('/')
+      navigate('/admin')
     } catch {
       setLoginError(true)
     } finally {

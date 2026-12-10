@@ -3,16 +3,16 @@ import { FaLinkedin, FaGithub, FaEnvelope, FaHeart } from 'react-icons/fa';
 
 export default function Footer() {
   return (
-    <Box component="footer" sx={{ backgroundColor: '#f5f5f5', pt: 6, pb: 4 }}>
+    <Box component="footer" className="store-footer" sx={{ pt: 6, pb: 4 }}>
       <Container maxWidth="lg">
         <Grid container spacing={4}>
           {/* Sobre Nós */}
           <Grid item xs={12} md={4}>
             <Typography variant="h6" gutterBottom>
-              Sobre Nós
+              LarDoceAr
             </Typography>
             <Typography variant="body2" color="text.secondary">
-              Este site possui hospedagem gratuita e está em desenvolvimento para fins de estudo em programação.
+              Utilidades, organização e detalhes para deixar a casa mais prática, bonita e com a sua cara.
             </Typography>
             <Stack direction="row" spacing={2} sx={{ mt: 2 }}>
               <Link href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">

@@ -1,10 +1,10 @@
-import { useNavigate } from 'react-router-dom';
-import { AppBar, Toolbar, Box, Typography, Button, IconButton, Link, Stack } from '@mui/material';
-import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
+import { useNavigate, Link as RouterLink } from 'react-router-dom';
+import { AppBar, Toolbar, Box, Typography, Button } from '@mui/material';
+import HomeOutlinedIcon from '@mui/icons-material/HomeOutlined';
+import AccountCircleOutlinedIcon from '@mui/icons-material/AccountCircleOutlined';
 import { getUserAuth, removeUserAuth } from '../../storage/AuthenticatorStorage';
 import CanvaCartShop from '../utils/CanvaShopCart';
 import Navbar from '../utils/Navbar';
-import Logo from '/images/logo-no-b.gif';
 
 export default function Header() {
   const navigate = useNavigate();
@@ -18,45 +18,53 @@ export default function Header() {
 
   return (
     <>
-      <AppBar position="static" color="default" elevation={1}>
-        <Toolbar sx={{ justifyContent: 'space-between', px: 2 }}>
-          {/* Logo */}
-          <Box sx={{ display: 'flex', alignItems: 'center', cursor: 'pointer' }} onClick={() => navigate('/')}>
-            <img src={Logo} alt="Logo" style={{ height: 60 }} />
+      <AppBar position="static" className="store-header">
+        <Toolbar className="store-toolbar">
+          <Box className="store-brand" onClick={() => navigate('/')} aria-label="LarDoceAr - início">
+            <Box className="store-brand-mark">
+              <HomeOutlinedIcon />
+            </Box>
+            <Typography className="store-brand-name">LarDoceAr</Typography>
           </Box>
 
-          {/* Carrinho */}
-          <IconButton color="inherit">
-            <CanvaCartShop />
-          </IconButton>
-
-          {/* Conta / Login */}
-          <Box>
-            <Typography variant="subtitle1" fontWeight="bold">
-              Minha Conta
-            </Typography>
-
-            {isAuthenticated ? (
-              <Button color="error" onClick={handleLogout} size="small">
-                Sair
-              </Button>
-            ) : (
-              <Stack direction="row" spacing={1}>
-                <Link href="/login" underline="none" variant="body2" color="primary">
+          <Box className="store-account">
+            <Box className="store-login-controls">
+              {isAuthenticated ? (
+                <Button
+                  onClick={handleLogout}
+                  startIcon={<AccountCircleOutlinedIcon />}
+                  className="store-login-button"
+                >
+                  Sair
+                </Button>
+              ) : (
+                <>
+                <Button
+                  component={RouterLink}
+                  to="/login"
+                  startIcon={<AccountCircleOutlinedIcon />}
+                  className="store-login-button"
+                >
                   Entrar
-                </Link>
-                <Typography variant="body2">/</Typography>
-                <Link href="/register" underline="none" variant="body2" color="primary">
-                  Cadastrar
-                </Link>
-              </Stack>
-            )}
+                </Button>
+                <Button
+                  component={RouterLink}
+                  to="/register"
+                  className="store-register-button"
+                >
+                  Criar conta
+                </Button>
+                </>
+              )}
+            </Box>
+            <Box className="store-cart-button">
+              <CanvaCartShop />
+            </Box>
           </Box>
         </Toolbar>
       </AppBar>
 
-      {/* Navbar customizada */}
-      <Box className="navbar">
+      <Box className="store-navbar">
         <Navbar />
       </Box>
     </>
