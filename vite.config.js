@@ -6,6 +6,6 @@ export default defineConfig({
   base: '/',
   plugins: [react()],
   preview: {
-    allowedHosts: ['localhost', "front-ecommerce-vvp6.onrender.com"]
+    allowedHosts: ['localhost', '.onrender.com']
   }
 })
