@@ -22,7 +22,8 @@ function getErrorMessage(error) {
 
 export async function fetchAdminProducts() {
   try {
-    const response = await axios.get(ADMIN_PRODUCTS_URL, { headers: getHeaders() });
+    const headers = getHeaders();
+    const response = await axios.get(ADMIN_PRODUCTS_URL, { headers });
     return Array.isArray(response.data) ? response.data : response.data.products;
   } catch (error) {
     throw new Error(getErrorMessage(error));
@@ -41,7 +42,8 @@ export async function addAdminProduct(product) {
 
 export async function updateAdminProduct(id, product) {
   try {
-    const response = await axios.put(`${ADMIN_PRODUCTS_URL}/${id}`, product, { headers: getHeaders() });
+    const headers = getHeaders();
+    const response = await axios.put(`${ADMIN_PRODUCTS_URL}/${id}`, product, { headers });
     return response.data;
   } catch (error) {
     throw new Error(getErrorMessage(error));
@@ -50,7 +52,8 @@ export async function updateAdminProduct(id, product) {
 
 export async function deactivateAdminProduct(id) {
   try {
-    await axios.delete(`${ADMIN_PRODUCTS_URL}/${id}`, { headers: getHeaders() });
+    const headers = getHeaders();
+    await axios.delete(`${ADMIN_PRODUCTS_URL}/${id}`, { headers });
   } catch (error) {
     throw new Error(getErrorMessage(error));
   }
@@ -58,7 +61,8 @@ export async function deactivateAdminProduct(id) {
 
 export async function activateAdminProduct(id) {
   try {
-    await axios.patch(`${ADMIN_PRODUCTS_URL}/${id}/activate`, undefined, { headers: getHeaders() });
+    const headers = getHeaders();
+    await axios.patch(`${ADMIN_PRODUCTS_URL}/${id}/activate`, undefined, { headers });
   } catch (error) {
     throw new Error(getErrorMessage(error));
   }
