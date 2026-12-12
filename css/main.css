@@ -70,7 +70,9 @@ a {
 }
 
 .store-login-controls {
-  display: none !important;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .store-login-button,
@@ -99,7 +101,8 @@ a {
 }
 
 .store-cart-button {
-  display: none !important;
+  display: flex;
+  align-items: center;
   color: #3e4938 !important;
 }
 

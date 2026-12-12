@@ -1,10 +1,10 @@
 import axios from 'axios';
-import { getUserAuth } from '../storage/AuthenticatorStorage';
+import { getAuthToken } from '../storage/AuthenticatorStorage';
 
 const ADMIN_PRODUCTS_URL = 'https://back-ecommerce-wl58.onrender.com/api/admin/products';
 
 function getHeaders() {
-  const token = getUserAuth()?.token;
+  const token = getAuthToken();
 
   if (!token) {
     throw new Error('Sessão expirada. Faça login novamente.');

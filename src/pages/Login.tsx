@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Header from '../components/Home/Header'
 import { login } from '../api/accounts'
-import { setUserAuth } from '../storage/AuthenticatorStorage'
+import { isAdminUser, setUserAuth } from '../storage/AuthenticatorStorage'
 import {
   Box,
   Paper,
@@ -33,7 +33,7 @@ export default function Login() {
 
       const res = await login({ email, password })
       setUserAuth(res)
-      navigate('/admin')
+      navigate(isAdminUser(res) ? '/admin' : '/')
     } catch {
       setLoginError(true)
     } finally {

@@ -2,7 +2,7 @@ import { useNavigate, Link as RouterLink } from 'react-router-dom';
 import { AppBar, Toolbar, Box, Typography, Button } from '@mui/material';
 import HomeOutlinedIcon from '@mui/icons-material/HomeOutlined';
 import AccountCircleOutlinedIcon from '@mui/icons-material/AccountCircleOutlined';
-import { getUserAuth, removeUserAuth } from '../../storage/AuthenticatorStorage';
+import { getAuthToken, removeUserAuth } from '../../storage/AuthenticatorStorage';
 import CanvaCartShop from '../utils/CanvaShopCart';
 import Navbar from '../utils/Navbar';
 
@@ -14,7 +14,7 @@ export default function Header() {
     navigate('/login');
   };
 
-  const isAuthenticated = !!getUserAuth()?.token;
+  const isAuthenticated = !!getAuthToken();
 
   return (
     <>

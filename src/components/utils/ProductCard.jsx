@@ -1,3 +1,5 @@
+import { useContext } from "react";
+import PropTypes from "prop-types";
 import { Link as RouterLink } from "react-router-dom";
 import {
   Typography,
@@ -7,10 +9,47 @@ import {
   CardContent,
   CardActions,
 } from "@mui/material";
-import { getProductPurchaseLabel, getProductPurchaseLink } from "../../utils/purchaseLinks";
+import { AppContext } from "../../context/appContext";
 
 export default function ProductCard({ data }) {
-  const purchaseLink = getProductPurchaseLink(data);
+  const { cartItems, setCartItems } = useContext(AppContext);
+
+  const handleAddToCart = () => {
+    const existingItem = cartItems.find((item) => item.id === data.id);
+
+    if (existingItem) {
+      setCartItems((items) =>
+        items.map((item) =>
+          item.id === data.id
+            ? { ...item, quantity: (item.quantity || 1) + 1 }
+            : item
+        )
+      );
+      return;
+    }
+
+    ProductCard.propTypes = {
+      data: PropTypes.shape({
+        id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
+        name: PropTypes.string.isRequired,
+        imageUrl: PropTypes.string,
+        price: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
+        description: PropTypes.string,
+        linkTo: PropTypes.string.isRequired,
+      }).isRequired,
+    };
+
+    setCartItems((items) => [
+      ...items,
+      {
+        id: data.id,
+        name: data.name,
+        imageUrl: data.imageUrl,
+        price: Number(data.price) || 0,
+        quantity: 1,
+      },
+    ]);
+  };
 
   return (
     <Card
@@ -85,18 +124,14 @@ export default function ProductCard({ data }) {
           size="small"
           fullWidth
           variant="contained"
-          component="a"
-          href={purchaseLink ?? undefined}
-          target={purchaseLink ? "_blank" : undefined}
-          rel={purchaseLink && data.saleType === "affiliate" ? "sponsored noopener noreferrer" : "noopener noreferrer"}
-          disabled={!purchaseLink}
+          onClick={handleAddToCart}
           sx={{
             backgroundColor: "#4e5b43",
             textTransform: "none",
             "&:hover": { backgroundColor: "#3d4934" },
           }}
         >
-          {getProductPurchaseLabel(data)}
+          Adicionar ao carrinho
         </MuiButton>
       </CardActions>
     </Card>

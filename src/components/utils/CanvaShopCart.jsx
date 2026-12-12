@@ -50,7 +50,7 @@ export default function CanvaCartShop() {
               <Typography>Seu carrinho está vazio.</Typography>
             ) : (
               cartItems.map((cartItem) => (
-                <CartItem key={cartItem.name} data={cartItem} />
+                <CartItem key={cartItem.id ?? cartItem.name} data={cartItem} />
               ))
             )}
           </Box>
@@ -59,8 +59,9 @@ export default function CanvaCartShop() {
             fullWidth
             variant="contained"
             component={RouterLink}
-            to="/OrderSummary"
+            to="/ordersummary"
             onClick={toggleDrawer(false)}
+            disabled={cartItems.length === 0}
           >
             Comprar
           </Button>

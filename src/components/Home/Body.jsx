@@ -1,4 +1,5 @@
 import { useContext, useEffect, useState } from 'react';
+import PropTypes from 'prop-types';
 import { Box, Button, Container, Grid, Typography } from '@mui/material';
 import BedOutlinedIcon from '@mui/icons-material/BedOutlined';
 import CleaningServicesOutlinedIcon from '@mui/icons-material/CleaningServicesOutlined';
@@ -15,7 +16,6 @@ import SearchBar from '../utils/SearchBar';
 import Load from '../utils/Load';
 import fetchProducts from '../../api/fetchProducts';
 import { AppContext } from '../../context/appContext';
-import { getProductPurchaseLink } from '../../utils/purchaseLinks';
 
 const categories = [
   { id: 'cozinha', title: 'Cozinha & mesa', description: 'Praticidade para preparar e servir.', icon: <DiningOutlinedIcon className="home-category-card__icon" /> },
@@ -33,6 +33,7 @@ function ProductCollection({ products }) {
         <Grid size={{ xs: 12, sm: 6, md: 4, lg: 3 }} key={product.id}>
           <ProductCard
             data={{
+              id: product.id,
               name: product.name,
               imageUrl: product.imageUrl || product.image,
               price: product.price,
@@ -47,6 +48,10 @@ function ProductCollection({ products }) {
     </Grid>
   );
 }
+
+ProductCollection.propTypes = {
+  products: PropTypes.arrayOf(PropTypes.object).isRequired,
+};
 
 function ProductSection({ id, eyebrow, title, description, products, emptyMessage }) {
   return (
@@ -69,6 +74,15 @@ function ProductSection({ id, eyebrow, title, description, products, emptyMessag
     </Container>
   );
 }
+
+ProductSection.propTypes = {
+  id: PropTypes.string.isRequired,
+  eyebrow: PropTypes.string.isRequired,
+  title: PropTypes.string.isRequired,
+  description: PropTypes.string.isRequired,
+  products: PropTypes.arrayOf(PropTypes.object).isRequired,
+  emptyMessage: PropTypes.string.isRequired,
+};
 
 export default function Body() {
   const [products, setProducts] = useState([]);
@@ -108,14 +122,6 @@ export default function Body() {
       )
     );
   }, [valueInput, allProducts]);
-
-  const affiliateProducts = products.filter(
-    (product) => product.saleType === 'affiliate' && getProductPurchaseLink(product)
-  );
-  const dropshippingProducts = products.filter(
-    (product) => product.saleType === 'dropshipping' && getProductPurchaseLink(product)
-  );
-  const unconfiguredProducts = products.filter((product) => !getProductPurchaseLink(product));
 
   return (
     <main className="home-page">
@@ -184,7 +190,7 @@ export default function Body() {
         </Box>
         <Box className="home-category-grid">
           {categories.map((category) => (
-            <a className="home-category-card" href="#afiliados" id={category.id} key={category.id}>
+            <a className="home-category-card" href="#colecao" id={category.id} key={category.id}>
               <Box>
                 <Typography component="h3" className="home-category-card__title">
                   {category.title}
@@ -205,34 +211,14 @@ export default function Body() {
             <Load />
           </Box>
         ) : (
-          <>
-            <ProductSection
-              id="afiliados"
-              eyebrow="Compre com nossos parceiros"
-              title={valueInput ? 'Resultados de afiliados' : 'Ofertas de afiliados'}
-              description="Ao escolher uma oferta, você segue para a loja parceira para concluir a compra."
-              products={affiliateProducts}
-              emptyMessage={valueInput ? 'Nenhuma oferta parceira encontrada para esta busca.' : 'As ofertas de afiliados estarão disponíveis em breve.'}
-            />
-            <ProductSection
-              id="dropshipping"
-              eyebrow="Atendimento direto"
-              title={valueInput ? 'Resultados para pedido pelo WhatsApp' : 'Peça pelo WhatsApp'}
-              description="Fale diretamente com a gente para consultar disponibilidade e fazer seu pedido."
-              products={dropshippingProducts}
-              emptyMessage={valueInput ? 'Nenhum produto para pedido pelo WhatsApp encontrado nesta busca.' : 'Os produtos para pedido pelo WhatsApp estarão disponíveis em breve.'}
-            />
-            {unconfiguredProducts.length > 0 && (
-              <ProductSection
-                id="em-configuracao"
-                eyebrow="Catálogo"
-                title="Produtos em preparação"
-                description="Estes itens precisam de um tipo de venda e link configurados antes de receber pedidos."
-                products={unconfiguredProducts}
-                emptyMessage=""
-              />
-            )}
-          </>
+          <ProductSection
+            id="produtos"
+            eyebrow="Nossa coleção"
+            title={valueInput ? 'Resultados da busca' : 'Produtos disponíveis'}
+            description="Escolha seus produtos, adicione ao carrinho e finalize sua compra."
+            products={products}
+            emptyMessage={valueInput ? 'Nenhum produto encontrado para esta busca.' : 'Nenhum produto disponível no momento.'}
+          />
         )}
       </Box>
     </main>
