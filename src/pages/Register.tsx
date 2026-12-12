@@ -27,7 +27,9 @@ export default function Register() {
   const [loading, setLoading] = useState(false)
 
   const passwordMatch = password === confirmPassword
-  const isPhoneValid = phoneNumber.length >= 11
+  const normalizedPhoneNumber = phoneNumber.replace(/\D/g, "")
+  const isPhoneValid =
+    normalizedPhoneNumber.length >= 10 && normalizedPhoneNumber.length <= 11
   const isEmailValid = email.includes("@")
   const isPasswordLengthValid = password.length >= 6
 
@@ -52,7 +54,7 @@ export default function Register() {
 
       const res = await register({
         name,
-        phoneNumber: phoneNumber.replace(/\D/g, ""),
+        phoneNumber: normalizedPhoneNumber,
         email,
         password,
         confirmPassword
@@ -101,7 +103,8 @@ export default function Register() {
             fullWidth
             margin="normal"
             value={phoneNumber}
-            onChange={(e) => setPhoneNumber(e.target.value)}
+            onChange={(e) => setPhoneNumber(e.target.value.replace(/\D/g, "").slice(0, 11))}
+            inputProps={{ inputMode: "numeric", maxLength: 11 }}
             error={validate && (!isPhoneValid || !phoneNumber)}
             helperText={
               validate && !phoneNumber
